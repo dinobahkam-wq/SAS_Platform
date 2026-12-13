@@ -1,3 +1,8 @@
+### 2026-12-13 — Foundation 01C
+- Verified corrected QA run 49088778728; 16 browser tests passed, zero audit findings, performance warnings 46–73.
+- Committed reviewed QA dependency lock; removed bootstrap, added digest verification, numeric Lighthouse reports and bounded live read-only tests. Replay and live results pending.
+- [Evidence](../sas-2.0-foundation-baseline-2026-12-13.md). No production mutations.
+
 ### 2026-12-13 — SAS 2.0 Foundation 01B (PR #93)
 - Initial CI passed: run 49088281343, head 37012f8169b90633449b45c68d3ddb3ba8e22d11 (PR merge test).
 - Added isolated synthetic QA workflow, asset measurement, lock bootstrap and diagnostics. New results pending; no deployment or database writes.

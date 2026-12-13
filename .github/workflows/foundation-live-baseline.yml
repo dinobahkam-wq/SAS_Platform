@@ -1,0 +1,39 @@
+name: Foundation live read-only baseline
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'qa/foundation/live/**'
+      - '.github/workflows/foundation-live-baseline.yml'
+permissions:
+  contents: read
+concurrency:
+  group: foundation-live-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  published:
+    if: github.head_ref == 'feat/sas-2.0-foundation' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      # Existing public production alias; read-only baseline, not a deployment.
+      SAS_QA_BASE_URL: https://sas-platform-ivory.vercel.app
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Verify lock and audit
+        working-directory: qa/foundation
+        run: |
+          node verify-lock.mjs
+          npm audit --package-lock-only --audit-level=high
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: qa/foundation
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Read-only published content and PWA
+        working-directory: qa/foundation
+        run: npx --no-install playwright test --config=playwright.live.config.mjs

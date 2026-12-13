@@ -29,12 +29,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Resolve QA lock candidate (one-time bootstrap)
-        if: ${{ hashFiles('qa/foundation/package-lock.json') == '' }}
+      - name: Validate committed QA lock provenance
         working-directory: qa/foundation
-        run: |
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          node print-lock.mjs
+        run: node verify-lock.mjs
       - name: Audit locked QA dependencies
         working-directory: qa/foundation
         run: npm audit --package-lock-only --audit-level=high
@@ -72,6 +69,9 @@ jobs:
           npm run lighthouse:collect
           lighthouse_status=$?
           if [ "$lighthouse_status" -eq 0 ]; then
+            node summarize-lighthouse.mjs
+            summary_status=$?
+            if [ "$summary_status" -ne 0 ]; then exit 1; fi
             npm run lighthouse:assert
             lighthouse_status=$?
           fi
