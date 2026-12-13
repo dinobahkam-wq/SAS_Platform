@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("published briefing, RTL, sources and dark theme on authorized read-only live baseline", async ({ page, testInfo }) => {
+test("published briefing, RTL, sources and dark theme on authorized read-only live baseline", async ({ page }, testInfo) => {
   const res = await page.goto("/briefings", { waitUntil: "domcontentloaded" });
   expect(res?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
@@ -20,7 +20,7 @@ test("published briefing, RTL, sources and dark theme on authorized read-only li
   await page.evaluate(() => document.fonts.ready);
   const light = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   await page.getByRole("button", { name: /تغيير المظهر/ }).click();
-  await page.getByRole("button", { name: /داكن/ }).click();
+  await page.getByRole("group", { name: "اختيار مظهر الموقع" }).getByRole("button", { name: /داكن/ }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   const dark = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const axe = await new AxeBuilder({ page }).analyze();

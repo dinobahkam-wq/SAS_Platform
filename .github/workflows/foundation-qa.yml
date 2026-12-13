@@ -4,6 +4,12 @@ on:
     branches: [main]
     paths:
       - 'qa/foundation/**'
+      - 'src/**'
+      - 'public/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'proxy.ts'
       - 'scripts/foundation-build-metrics.mjs'
       - '.github/workflows/foundation-qa.yml'
   workflow_dispatch:

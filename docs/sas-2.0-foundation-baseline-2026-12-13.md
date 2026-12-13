@@ -35,3 +35,11 @@ Firebase: still not deployed; no billing activation, domain change, or secret tr
 ## Next acceptance
 
 Re-run QA with reviewed lock, capture LCP/CLS/TBT and transfer metrics, inspect live baseline and record known defects. Real device PWA, authenticated role tests and Firebase deployment require appropriate authorized environments; no claim of completion. No main merge until explicit approval.
+
+## 01C follow-up
+
+- Committed-lock CI run [49089578305](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/49089578305) passed; lock provenance and audit also passed in QA run [49089578350](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/49089578350).
+- Live run [49089578459](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/49089578459) failed at Playwright collection (testInfo belongs to the second callback parameter); no site assertions ran. Fixed signature and scoped theme-menu locator. Replay pending.
+- QA baseline now triggers for application source/assets/config/dependency changes, not only edits to QA itself.
+- Public asset tree: 77 tracked files, 25,841,359 bytes; PNGs 21,807,914 bytes; OTFs 2,746,176 bytes. Six hero rotator image files (sa.webp.png, 12–16.webp.png) total 18,252,499 bytes by Git tree sizes. They are referenced by the rotator; program cover uses unoptimized remote PNG. Audit actual per-route network transfers and preserve visual identity before optimizing. These are source assets, not measured visitor bandwidth.
+- Firebase official framework schedule reviewed 2026-12-13: https://firebase.google.com/docs/app-hosting/frameworks-tooling lists Next.js 15.2.x as active; versions newer are preview, and 16.4.5 is not listed as actively supported. Node.js 22+ supported; verify exact adapter behavior in isolated environment before switching. Configuration reference: https://firebase.google.com/docs/app-hosting/configure (minInstances/maxInstances and BUILD/RUNTIME availability). No cloud rollout, billing or DNS change.
