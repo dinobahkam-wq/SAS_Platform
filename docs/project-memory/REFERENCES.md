@@ -1,3 +1,13 @@
+# مراجع SAS 2.0 — 13 ديسمبر 2026
+
+- [PR #93](https://github.com/dinobahkam-wq/SAS_Platform/pull/93)؛ [رأس الكود المختبر](https://github.com/dinobahkam-wq/SAS_Platform/commit/90e1532d224f58fb235ca5d2511f6404abcce0a0).
+- [التسليم الهندسي وخارطة الاستئناف](HANDOFF_2026-12-13_SAS_2_0_FOUNDATION.md).
+- [سجل تنفيذ Foundation](../sas-2.0-foundation-2026-12-13.md)؛ [القياسات النهائية](../sas-2.0-foundation-baseline-2026-12-13.md).
+- [CI](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/49089737218)؛ [QA](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/49089737250)؛ [Live](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/49089737145).
+- أدوات الجرد: scripts/foundation-inventory.mjs؛ اختبارات: tests/foundation-*.test.mjs؛ QA: qa/foundation/؛ قياس الحزم: scripts/foundation-build-metrics.mjs؛ workflows: ci.yml وfoundation-qa.yml وfoundation-live-baseline.yml.
+
+---
+
 # المراجع وروابط التنفيذ
 
 **اقرأ الوثيقة المرجعية من الفرع الذي يحتويها.** فروع الميزات مفتوحة فوق `main`، لذلك قد لا يتوفر كل ما يلي على `main` بعد.

@@ -8,7 +8,9 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "predev": "node scripts/generate-pwa-icons.mjs",
-    "prebuild": "node scripts/generate-pwa-icons.mjs && node scripts/stamp-pwa-worker.mjs"
+    "prebuild": "node scripts/generate-pwa-icons.mjs && node scripts/stamp-pwa-worker.mjs",
+    "foundation:inventory": "node scripts/foundation-inventory.mjs",
+    "foundation:check": "node --test tests/foundation-inventory.test.mjs tests/foundation-contracts.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
