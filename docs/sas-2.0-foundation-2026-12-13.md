@@ -1,0 +1,74 @@
+# SAS Platform 2.0 — Foundation / baseline 01A
+
+Date: 2026-12-13. Status: started; NOT accepted, merged, or deployed.
+
+## Verified reference
+
+- main: `482e8da2578793f8e4de994f4f102d63aecce9af`, merged PR #92; push CI run 45420856547 reported completed/success at inspection time.
+- Repository: public, default branch main; connector reports push/admin permission.
+- Recursive Git tree: 479 entries including directories; 62 component files; 14 migration files.
+- Existing CI runs 30 named source regression scripts, typecheck, and production build. Preserve them.
+- No open PRs at initial inspection.
+- Existing three legacy-import node tests and live public-content smoke script are not listed in current CI step. Evaluate separately; do not blindly execute all check scripts (some require live origin).
+- Local clone failed: container could not resolve github.com. No local build, browser test, package installation, or live performance measurement claimed.
+
+## Architecture and risk inventory
+
+| Layer | Observed | Foundation action |
+|---|---|---|
+| Public products | /briefings, /insights, /visual-knowledge, /programs; /search and detail routes | Preserve routes and Arabic rendering; browser baseline before redesign |
+| Admin | requireAdmin in dynamic admin layout; proxy matches admin/login/auth | No permission changes; test anonymous redirect; later test authenticated workflows with authorized isolated account |
+| Public data | server client reads cookies; home and briefing archive force-dynamic | Cache design deferred to Performance; first separate session-free read path |
+| Design | Root layout imports 13 CSS files in order, global animated components | Record CSS order/sizes; no deletion before visual regression baseline |
+| PWA | Arabic RTL manifest, generated SW and icons ignored by git | Preserve existing generation and regression tests |
+| Supabase | 14 migration files, existing SSR and JS clients | No live writes, migration or RLS change |
+| SEO | root metadataBase points at old domain | Resolve with target environment and domain in later package; no premature canonical switch |
+| Hosting | Vercel current; Firebase App Hosting candidate | No rollout, DNS, billing or secrets changes. Verify framework version and build/runtime compatibility; minInstances 0 and maxInstances 1 are proposed, not deployed |
+
+## Work introduced
+
+- `npm run foundation:inventory`: deterministic tracked-file inventory, dependency versions, CSS order/sizes, route rendering modes, cookie-reference paths and CI coverage. No secret values or environment dump.
+- `npm run foundation:check`: dependency/lockfile consistency, four product routes, Arabic RTL, admin authorization boundary, existing CI checks and inventory unit test. Static source checks are not proof of runtime security.
+- Isolated `qa/foundation` candidate browser and Lighthouse configurations; not part of application dependencies. Explicit authorized QA origin required. Browser baseline checks 360/1440, screenshots, axe findings, Arabic search, anonymous admin boundary. Lighthouse thresholds are warnings during baseline; no public report upload.
+- QA dependencies are exact candidate versions only. Registry install/lockfile generation and vulnerability/license verification remain pending; do not merge the QA package without reviewed lockfile and tests.
+- Main application source and dependency versions intentionally unchanged.
+
+## Runbook
+
+From a clean review worktree at the package branch:
+
+```powershell
+npm ci --no-audit --no-fund
+npm run foundation:inventory
+npm run foundation:check
+npm run typecheck
+npm run build
+```
+
+Use existing approved development environment values; do not paste secrets. Use a local or authorized preview with actual readable public content for visual checks. Dummy Supabase variables in CI can establish compilation, not live data acceptance.
+
+After verifying candidate QA dependencies and generating/reviewing its separate lockfile:
+
+```powershell
+Set-Location qa/foundation
+npm install --package-lock-only --ignore-scripts
+npm ci --no-audit --no-fund
+npm run browser:install
+$env:SAS_QA_BASE_URL = 'http://localhost:3000'
+npm test
+npm run lighthouse:collect
+npm run lighthouse:assert
+```
+
+Keep reports local (ignored paths); do not send credentials or private content in reports. The server must already be running. Lighthouse scores are lab observations; field INP and Core Web Vitals are not established by these checks.
+
+## Acceptance still open
+
+- CI on exact branch head (existing regressions, new source checks, typecheck/build).
+- Isolated QA dependency lock and license/security audit.
+- Browser/mobile/dark-mode and real PWA tests, visual screenshots, accessibility results, real published content and admin role verification.
+- Baseline performance, bundle sizes and request counts with a live authorized preview. No numbers fabricated.
+- Firebase compatibility, safe environment configuration and actual cost measurement; do not activate billing or deploy without approval.
+- Final acceptance and merge only with user approval.
+
+Rollback: no production mutation. Abandon or revert the review branch without changing main. Preserve the base commit and existing deployments.

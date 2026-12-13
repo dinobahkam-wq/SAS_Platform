@@ -1,3 +1,8 @@
+### 2026-12-13 — SAS 2.0 Foundation 01A (review branch)
+- Branch `feat/sas-2.0-foundation`, base `482e8da2578793f8e4de994f4f102d63aecce9af`; baseline CI run 45420856547 success.
+- Added inventory and source checks, isolated candidate Playwright/axe/Lighthouse setup, and audit/runbook. No application dependency changes or production writes.
+- Browser, build on branch, QA lockfile, Firebase compatibility and acceptance are pending. See `docs/sas-2.0-foundation-2026-12-13.md`.
+
 ### 2026-11-24 — Mobile shortcuts, headline cadence, repeatable slogan (review branch)
 - `feat/mobile-four-tabs-ticker-slogan-replay-v1` is based on post-PWA `main`, **not yet merged or deployed**.
 - The public header's four destinations use individual icon-led mobile surfaces in **one four-column row** rather than the old 2×2 bordered container; retains real RTL links, keyboard states, reduced-motion preferences, and desktop layout.
