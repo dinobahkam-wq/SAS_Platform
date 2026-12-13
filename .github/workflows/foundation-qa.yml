@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   baseline:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
@@ -35,14 +35,12 @@ jobs:
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           node print-lock.mjs
+      - name: Audit locked QA dependencies
+        working-directory: qa/foundation
+        run: npm audit --package-lock-only --audit-level=high
       - name: Install isolated QA tools
         working-directory: qa/foundation
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Audit QA dependencies
-        working-directory: qa/foundation
-        run: |
-          npm audit --audit-level=high
-        continue-on-error: true
       - name: Install Chromium
         working-directory: qa/foundation
         run: npx --no-install playwright install --with-deps chromium

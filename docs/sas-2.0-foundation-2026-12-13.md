@@ -79,3 +79,7 @@ Rollback: no production mutation. Abandon or revert the review branch without ch
 - Added a separate read-only CI job using a localhost-only synthetic empty backend, never production credentials. It installs isolated QA tools, records all emitted static assets, runs Chromium and Lighthouse, reports the two results separately, and leaves reports local. A synthetic baseline is not a populated-content or live hosting acceptance test.
 - One-time lock generation prints only the compact public npm lock data for review and subsequent commit. Remove bootstrap logic once lock is committed. No automatic Git writes from CI, no artifact upload, no billing.
 - Dependency audit warnings are recorded, not waived. Browser and Lighthouse results are pending until observed.
+
+### 01B first QA run correction
+
+Run [49088676999](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/49088676999) resolved and installed the initial candidate dependencies but npm audit reported 19 vulnerabilities (13 high); the old Lighthouse CI dependency chain was flagged. Chromium install failed because Playwright 1.58.2 does not support the runner's Ubuntu 26.04. Reject this candidate lock. Use Ubuntu 24.04, test @lhci/cli 0.17.0 (audit's suggested breaking upgrade), and require the high-severity lock audit to pass before installing QA packages. No automatic audit fix, no weakening browser isolation, and no claim that the corrected version passes until results are observed.
