@@ -1,6 +1,6 @@
-# SAS Platform 2.0 — Foundation / baseline 01A
+# SAS Platform 2.0 — Foundation / سجل 01A–01C
 
-Date: 2026-12-13. Status: started; NOT accepted, merged, or deployed.
+Date: 2026-12-13. Historical implementation journal; latest verification below and in the handoff. Engineering continuation eligible; NOT production-accepted, merged, or deployed.
 
 ## Verified reference
 
@@ -47,12 +47,13 @@ npm run build
 
 Use existing approved development environment values; do not paste secrets. Use a local or authorized preview with actual readable public content for visual checks. Dummy Supabase variables in CI can establish compilation, not live data acceptance.
 
-After verifying candidate QA dependencies and generating/reviewing its separate lockfile:
+After the final committed lock (01C), use the reviewed lock; the former one-time resolution step is historical and must not be rerun routinely:
 
 ```powershell
 Set-Location qa/foundation
-npm install --package-lock-only --ignore-scripts
-npm ci --no-audit --no-fund
+node verify-lock.mjs
+npm audit --package-lock-only --audit-level=high
+npm ci --ignore-scripts --no-audit --no-fund
 npm run browser:install
 $env:SAS_QA_BASE_URL = 'http://localhost:3000'
 npm test
@@ -87,3 +88,8 @@ Run [49088676999](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/490
 ## 01C — verified baseline
 
 [Detailed measured baseline and lock provenance](sas-2.0-foundation-baseline-2026-12-13.md). Corrected QA passed 16/16 browser tests; audit 0 vulnerabilities; performance targets unmet (46–73). Lock committed from successful run; locked replay and bounded live baseline are pending. No merge or production changes.
+
+
+## Verified continuation handoff — 2026-12-13
+
+The three workflows succeeded on `90e1532d224f58fb235ca5d2511f6404abcce0a0`. Locked replay and live anonymous baseline now passed. See the [final numeric evidence](sas-2.0-foundation-baseline-2026-12-13.md#01c--التحقق-النهائي-13-ديسمبر-2026) and [consolidated handoff](project-memory/HANDOFF_2026-12-13_SAS_2_0_FOUNDATION.md). Earlier pending statuses above are historical. Engineering continuation to Design System is recommended; real-device PWA, authenticated roles, Firebase runtime and performance targets remain open. No production acceptance or merge.

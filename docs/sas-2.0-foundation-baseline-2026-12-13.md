@@ -43,3 +43,28 @@ Re-run QA with reviewed lock, capture LCP/CLS/TBT and transfer metrics, inspect 
 - QA baseline now triggers for application source/assets/config/dependency changes, not only edits to QA itself.
 - Public asset tree: 77 tracked files, 25,841,359 bytes; PNGs 21,807,914 bytes; OTFs 2,746,176 bytes. Six hero rotator image files (sa.webp.png, 12–16.webp.png) total 18,255,897 bytes by Git tree sizes. They are referenced by the rotator; program cover uses unoptimized remote PNG. Audit actual per-route network transfers and preserve visual identity before optimizing. These are source assets, not measured visitor bandwidth.
 - Firebase official framework schedule reviewed 2026-12-13: https://firebase.google.com/docs/app-hosting/frameworks-tooling lists Next.js 15.2.x as active; versions newer are preview, and 16.4.5 is not listed as actively supported. Node.js 22+ supported; verify exact adapter behavior in isolated environment before switching. Configuration reference: https://firebase.google.com/docs/app-hosting/configure (minInstances/maxInstances and BUILD/RUNTIME availability). No cloud rollout, billing or DNS change.
+
+
+## 01C — التحقق النهائي (13 ديسمبر 2026)
+
+**هذا القسم يتقدم على حالات «pending» والأرقام الأولية التاريخية أعلاه.** الرأس المختبر `90e1532d224f58fb235ca5d2511f6404abcce0a0` في PR #93. تم التحقق مجدداً من نتائج التشغيل والسجلات؛ لا دمج.
+
+| Run | الحالة |
+|---|---|
+| [CI 49089737218](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/49089737218) | success |
+| [QA 49089737250](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/49089737250) | success، 16/16، 0 ثغرات مكتشفة، القفل 260 |
+| [Live 49089737145](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/49089737145) | success، 4/4 |
+
+| Route | Performance | SEO | Accessibility | LCP ms | CLS | TBT ms | FCP ms | Transfer bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| / | 45 | 100 | 96 | 15471.721 | 0.001 | 4538 | 696.688 | 20869749 |
+| /briefings | 70 | 100 | 96 | 654.202 | 0.005 | 3922 | 654.202 | 664448 |
+| /insights | 70 | 100 | 96 | 1156.771 | 0 | 4159.5 | 1156.771 | 666043 |
+| /visual-knowledge | 71 | 100 | 96 | 703.126 | 0 | 2871.811 | 703.126 | 630446 |
+| /programs | 45 | 100 | 96 | 12538.246 | 0.001 | 4150 | 660.773 | 2590915 |
+
+15 قياساً؛ وسيط ثلاثة لكل مسار؛ المتوسط 60.2. قياسات اصطناعية وليست إنتاجية أو ميدانية. هدف 90+ لم يتحقق. TBT ليس INP. لا تخلط كل أصول البناء مع نقل صفحة بعينها. الرئيسية 20.87 MB في المختبر.
+
+Live mobile-360 وdesktop-1440: 24 تطوراً و24 اسم مصدر، lightOverflowPx=0، darkOverflowPx=0، critical=[] وallAxeIds=[] في الصفحة المفحوصة؛ اختبار تقديم PWA ناجح. لا يثبت تثبيتاً حقيقياً على هاتف أو صلاحيات حساب مصادق عليه.
+
+**الحكم الهندسي:** مؤهل للانتقال إلى تطوير 02؛ القبول الإنتاجي والدمج معلقان. تحسين الصور والخلفيات أولوية مقترحة مبكرة في 02. راجع [التسليم المحدث](project-memory/HANDOFF_2026-12-13_SAS_2_0_FOUNDATION.md) لبقية الطريق، المخاطر، الاسترداد والتشغيل.
