@@ -1,0 +1,86 @@
+name: Foundation QA baseline
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'qa/foundation/**'
+      - 'scripts/foundation-build-metrics.mjs'
+      - '.github/workflows/foundation-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: foundation-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_dummy
+      NEXT_TELEMETRY_DISABLED: '1'
+      SAS_QA_BASE_URL: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - name: Resolve QA lock candidate (one-time bootstrap)
+        if: ${{ hashFiles('qa/foundation/package-lock.json') == '' }}
+        working-directory: qa/foundation
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          node print-lock.mjs
+      - name: Install isolated QA tools
+        working-directory: qa/foundation
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Audit QA dependencies
+        working-directory: qa/foundation
+        run: |
+          npm audit --audit-level=high
+        continue-on-error: true
+      - name: Install Chromium
+        working-directory: qa/foundation
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Install application
+        run: npm ci --no-audit --no-fund
+      - name: Build with local synthetic backend
+        run: npm run build
+      - name: Record compiled static asset sizes
+        run: node scripts/foundation-build-metrics.mjs
+      - name: Run synthetic browser baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          node qa/foundation/fixture-server.mjs > /tmp/sas-fixture.log 2>&1 &
+          fixture=$!
+          npm run start -- --hostname 127.0.0.1 > /tmp/sas-app.log 2>&1 &
+          app=$!
+          trap 'kill "$app" "$fixture" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:54321/health >/dev/null && curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:54321/health
+          curl -fsS http://127.0.0.1:3000/ >/dev/null
+          cd qa/foundation
+          set +e
+          npm test
+          browser_status=$?
+          npm run lighthouse:collect
+          lighthouse_status=$?
+          if [ "$lighthouse_status" -eq 0 ]; then
+            npm run lighthouse:assert
+            lighthouse_status=$?
+          fi
+          echo "SAS_QA_RESULT browser=$browser_status lighthouse=$lighthouse_status"
+          if [ "$browser_status" -ne 0 ] || [ "$lighthouse_status" -ne 0 ]; then exit 1; fi
+      - name: Local diagnostic logs
+        if: failure()
+        run: |
+          tail -n 80 /tmp/sas-app.log 2>/dev/null || true
+          tail -n 30 /tmp/sas-fixture.log 2>/dev/null || true

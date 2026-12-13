@@ -11,6 +11,7 @@ module.exports = {
     collect: {
       url: ["/", "/briefings", "/insights", "/visual-knowledge", "/programs"].map(path => new URL(path, url.origin).href),
       numberOfRuns: 3,
+      settings: { chromeFlags: '--no-sandbox' },
     },
     assert: {
       assertions: {

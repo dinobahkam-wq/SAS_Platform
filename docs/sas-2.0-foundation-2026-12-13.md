@@ -72,3 +72,10 @@ Keep reports local (ignored paths); do not send credentials or private content i
 - Final acceptance and merge only with user approval.
 
 Rollback: no production mutation. Abandon or revert the review branch without changing main. Preserve the base commit and existing deployments.
+
+## 01B — automated verification and isolated QA
+
+- CI run [49088281343](https://github.com/dinobahkam-wq/SAS_Platform/actions/runs/49088281343) completed successfully on PR #93's merge test ref, head `37012f8169b90633449b45c68d3ddb3ba8e22d11`. All existing regression checks, Foundation source tests, legacy fixtures, TypeScript and production build passed. Inventory reported 413 tracked files, 16 public and 18 admin page paths; source CSS includes 167600 bytes in globals.css.
+- Added a separate read-only CI job using a localhost-only synthetic empty backend, never production credentials. It installs isolated QA tools, records all emitted static assets, runs Chromium and Lighthouse, reports the two results separately, and leaves reports local. A synthetic baseline is not a populated-content or live hosting acceptance test.
+- One-time lock generation prints only the compact public npm lock data for review and subsequent commit. Remove bootstrap logic once lock is committed. No automatic Git writes from CI, no artifact upload, no billing.
+- Dependency audit warnings are recorded, not waived. Browser and Lighthouse results are pending until observed.
