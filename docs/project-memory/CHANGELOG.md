@@ -1,3 +1,7 @@
+### 2026-12-27 — مسارات إنتاج معرفي (توثيق فقط)
+- أضيفت [فلسفة ساس المحدثة](SAS_LATEST_PHILOSOPHY_AND_PRODUCTS_2026-12-27.md) مع تثبيت المسارات الأربعة ومنهجية صحافة البيانات وقائمة مرشحات بحثية مؤرخة.
+- أُشير إليها في سجل القرارات والمرجع التنفيذي والحالة الحالية؛ لا تغيير للكود أو قاعدة البيانات أو النشر. لا render أو اختبار HyperFrames ضمن حزمة التوثيق. فرع `docs/sas-knowledge-products-2026-12-27` للمراجعة، ولا دمج تلقائيًا.
+
 ### 2026-11-24 — Mobile shortcuts, headline cadence, repeatable slogan (review branch)
 - `feat/mobile-four-tabs-ticker-slogan-replay-v1` is based on post-PWA `main`, **not yet merged or deployed**.
 - The public header's four destinations use individual icon-led mobile surfaces in **one four-column row** rather than the old 2×2 bordered container; retains real RTL links, keyboard states, reduced-motion preferences, and desktop layout.
